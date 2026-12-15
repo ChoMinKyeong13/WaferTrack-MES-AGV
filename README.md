@@ -52,28 +52,25 @@
 
 ```mermaid
 flowchart TB
-    subgraph EQ["① 설비"]
-      direction LR
-      FEED["공급 · 벨트 · 게이트<br>Arduino"] ~~~ CAM["CAM1 · CAM2 · CAM3"] ~~~ ROBOT["myCobot"] ~~~ PLOT["XY 플로터"]
-    end
-    R1["② 라인 컨트롤러 (R1 · C#)<br>전체 동작 허가는 여기 한 곳"]
-    subgraph MINE["⭐ R6 조민경"]
-      direction LR
-      MES["③ MES 서버<br>ASP.NET Core<br>추적 · 로트 · 알람 · SPC · KPI"]
+    EQ["1 설비<br>공급·벨트·게이트(Arduino) · CAM1~3 · myCobot · XY 플로터"]
+    R1["2 라인 컨트롤러 (R1, C#)<br>전체 동작 허가는 여기 한 곳"]
+    subgraph MINE["R6 조민경 담당"]
+      MES["3 MES 서버 (ASP.NET Core)<br>추적 · 로트 · 알람 · SPC · KPI"]
+      DB[("SQLite · 표 12개")]
       DISP["AGV 배차 프로그램<br>대기열 · 재전송 · 도크 허가"]
-      DB[("SQLite<br>표 12개")]
-      AGV["🚜 AGV (Raspberry Pi)<br>H자 라인 주행 · 포크"]
-      MES --- DB --- DISP
-      DISP -- "agv/cmd SWAP" --> AGV
-      AGV -- "agv/event · agv/state" --> DISP
+      AGV["AGV (Raspberry Pi)<br>H자 라인 주행 · 포크"]
     end
-    WEB["④ MES 관리 웹 (REST · SSE)<br>대시보드 · 원판 추적 · 팔레트 · 알람 · 로트"]
-    WPF["④ WPF 운전 화면 (R7)"]
+    WEB["4 MES 관리 웹 (REST · SSE)"]
+    WPF["4 WPF 운전 화면 (R7)"]
     EQ <--> R1
     R1 -- "line/+/event · line/state · line/alarm" --> MES
     MES -- "EVENT_SAVED · mes/line/cmd" --> R1
     R1 -- "SWAP_REQUEST" --> DISP
-    DISP -- "DOCK_ACCESS_REQUEST · SWAP_ACK/DONE" --> R1
+    DISP -- "DOCK_ACCESS_REQUEST · SWAP_DONE" --> R1
+    MES --- DB
+    DISP --- DB
+    DISP -- "agv/cmd SWAP" --> AGV
+    AGV -- "agv/event · agv/state" --> DISP
     MES --> WEB
     MES --> WPF
     style MINE fill:#e0f2fe,stroke:#0ea5e9
