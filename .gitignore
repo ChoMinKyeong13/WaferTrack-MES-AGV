@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+*.user
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+mes/deploy/mqtt_logs/
+agv/v4/logs/
+agv/v4/agv_v4_*.json
+*.sqlite3
+local_data/
