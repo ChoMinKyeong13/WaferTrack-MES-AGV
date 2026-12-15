@@ -91,7 +91,7 @@ flowchart TB
 | R4 | 김상원 | myCobot · 티칭 · CAM3 · 팔레트 확인 |
 | R5 | 조영준 | CAM2 · XY 플로터 · 좌표 보정 · 마킹 확인 |
 | **R6** | **조민경** | **MES 서버 · DB · 관리 웹 · MQTT 브로커 운영 · AGV 배차 · AGV 차량** |
-| R7 | 이성민 (팀장) | WPF 운전 화면 · 팀 GitHub 관리 · 검토 · 병합 |
+| R7 | 이성민 (팀장) | WPF 운전 화면 · 팀 GitHub 관리 · 검토 · 병합 · AGV 차량|
 
 > 팀 원본 저장소: [smlee11-hash/Moble-Final-Team-Project](https://github.com/smlee11-hash/Moble-Final-Team-Project) — 이 저장소에는 **제가 담당한 `mes/` · `agv/` 코드와 R6 협의 회신 문서**만 담았습니다.
 
